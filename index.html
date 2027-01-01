@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AJs Computer Classes & Courses</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+  body{background:#0f3d44;color:#fff}
+  a{color:inherit;text-decoration:none}
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;background:#00181c;display:flex;align-items:center;justify-content:space-between;padding:14px 4%;border-bottom:1px solid #0f3d44}
+  .logo{font-weight:900;font-size:18px;white-space:nowrap}
+  .logo span{color:#00d5d5}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{padding:8px 16px;border:1px solid #333;border-radius:999px;font-size:13px;background:#0a2a2e}
+  nav a.active, nav a:hover{background:#00c2e0;color:#fff;border-color:#00c2e0}
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 5% 60px;background:radial-gradient(circle at 50% 0%, #16616b 0%, #0f3d44 55%, #083038 100%)}
+  .hero h1{font-size:clamp(32px,6vw,58px);line-height:1.15;max-width:750px;font-weight:900}
+  .hero p{max-width:650px;margin:20px 0 28px;color:#d8e8ea;font-size:15px;line-height:1.6}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .btn{padding:12px 24px;border-radius:999px;font-weight:700;font-size:14px;border:0;cursor:pointer}
+  .btn-dark{background:#00181c;color:#fff;border:1px solid #333}
+  .btn-cyan{background:#00c2e0;color:#fff}
+  /* SECTIONS */
+  section{padding:60px 5%}
+  h2{text-align:center;font-size:32px;margin-bottom:6px}
+  .underline{width:60px;height:4px;background:#00c2e0;margin:0 auto 30px;border-radius:99px}
+  /* SEARCH */
+  .search-box{max-width:600px;margin:0 auto 30px;background:#0a2a2e;border:1px solid #1a4a52;border-radius:999px;display:flex;align-items:center;padding:10px 18px;gap:10px}
+  .search-box input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-size:15px}
+  .search-box input::placeholder{color:#8aa8ab}
+  /* COURSES GRID */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)} nav{display:none}}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+  .card{background:#12606a;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .card img{width:100%;height:180px;object-fit:cover}
+  .card-body{padding:18px;flex:1;display:flex;flex-direction:column}
+  .card-body h3{font-size:17px;margin-bottom:8px}
+  .card-body p{font-size:13.5px;line-height:1.6;color:#e0f0f1;flex:1}
+  .mini-btns{display:flex;gap:8px;margin-top:16px}
+  .mini-btns button{flex:1;padding:9px;border-radius:999px;border:0;cursor:pointer;font-weight:700}
+  .enroll{background:#00c2e0;color:#fff}
+  .ask{background:#00181c;color:#fff;border:1px solid #333 !important}
+  /* WEEKLY */
+  .weekly{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:700px){.weekly{grid-template-columns:1fr}}
+  .week-card{background:#082f35;border:1px solid #14424a;border-radius:16px;padding:28px;text-align:center}
+  .icon{width:54px;height:54px;background:#00c2e0;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;font-size:24px}
+  .week-card h3{margin-bottom:6px}
+  .week-card small{color:#00c2e0;font-weight:700}
+  .week-card p{font-size:13.5px;line-height:1.6;color:#c9dfe1;margin-top:10px}
+  /* FORM */
+  .form-wrap{max-width:750px;margin:0 auto;background:#082f35;border:1px solid #14424a;border-radius:16px;padding:28px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+  label{font-size:13px;display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:12px 14px;background:#00181c;border:1px solid #23484e;border-radius:10px;color:#fff;outline:0}
+  textarea{min-height:90px;resize:vertical}
+  .full{grid-column:1/-1}
+  .send{background:#00c2e0;color:#fff;border:0;padding:11px 28px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:8px}
+  /* WHATSAPP FLOAT */
+  .wa{position:fixed;right:18px;bottom:18px;width:52px;height:52px;background:#25D366;border-radius:50%;display:grid;place-items:center;font-size:26px;z-index:200;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+  footer{text-align:center;padding:20px;color:#8aa8ab;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AJs Computer <span>Classes & Courses</span></div>
+  <nav>
+    <a href="#home" class="active">Home</a>
+    <a href="#search">Search</a>
+    <a href="#classes">Classes</a>
+    <a href="#courses">Courses</a>
+    <a href="#enroll">Enroll</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+  <h1>Welcome to your one stop for current coding classes and courses</h1>
+  <p>We hold classes on Thursdays and special question and answer sessions on Saturdays. Tell your schedule and we'll work around it.</p>
+  <div class="btn-row">
+    <button class="btn btn-dark" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">Browse Courses</button>
+    <button class="btn btn-cyan" onclick="document.getElementById('enroll').scrollIntoView({behavior:'smooth'})">Enroll Now</button>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<section id="search">
+  <h2>Search Courses</h2><div class="underline"></div>
+  <div class="search-box">🔍 <input id="searchInput" placeholder='Try "design", "AI", "robots"' oninput="filterCourses()"></div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" style="padding-top:0">
+  <h2>Our Courses</h2><div class="underline"></div>
+  <div class="grid" id="courseGrid">
+
+    <div class="card" data-name="web design construction html css javascript">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" alt="Web Design">
+      <div class="card-body"><h3>Web Design and Construction</h3><p>Plan, design and build real websites with HTML, CSS and JavaScript, then publish them online.</p>
+      <div class="mini-btns"><button class="enroll" onclick="goEnroll('Web Design and Construction')">Enroll</button><button class="ask" onclick="askWhatsApp('Web Design')">Ask</button></div></div>
+    </div>
+
+    <div class="card" data-name="robotics robot program electronics sensors">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80" alt="Robotics">
+      <div class="card-body"><h3>Robotics</h3><p>Build and program robots hands-on while learning electronics, sensors and problem solving.</p>
+      <div class="mini-btns"><button class="enroll" onclick="goEnroll('Robotics')">Enroll</button><button class="ask" onclick="askWhatsApp('Robotics')">Ask</button></div></div>
+    </div>
+
+    <div class="card" data-name="graphic designing design logos flyers">
+      <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80" alt="Graphic Designing">
+      <div class="card-body"><h3>Graphic Designing</h3><p>Create logos, flyers and social media graphics using layout, colour and typography skills.</p>
+      <div class="mini-btns"><button class="enroll" onclick="goEnroll('Graphic Designing')">Enroll</button><button class="ask" onclick="askWhatsApp('Graphic Designing')">Ask</button></div></div>
+    </div>
+
+    <div class="card" data-name="video editing ai usage">
+      <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80" alt="Video Editing">
+      <div class="card-body"><h3>Video Editing and AI Usage</h3><p>Edit eye-catching videos and learn to use AI tools to work faster and smarter.</p>
+      <div class="mini-btns"><button class="enroll" onclick="goEnroll('Video Editing and AI Usage')">Enroll</button><button class="ask" onclick="askWhatsApp('Video Editing')">Ask</button></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WEEKLY CLASSES -->
+<section id="classes">
+  <h2>Weekly Classes</h2><div class="underline"></div>
+  <div class="weekly">
+    <div class="week-card"><div class="icon">👥</div><h3>Thursdays</h3><small>Main Classes</small><p>Guided, hands-on lessons for every course. Learn new skills each week and work on practical projects.</p></div>
+    <div class="week-card"><div class="icon">?</div><h3>Saturdays</h3><small>Question & Answer Sessions</small><p>Bring your questions, get help with projects and go over anything you missed during the week.</p></div>
+    <div class="week-card"><div class="icon">📅</div><h3>Your Schedule</h3><small>Flexible</small><p>Can't make those days? Name your preferred time when you enroll and we'll try to fit you in.</p></div>
+  </div>
+</section>
+
+<!-- ENROLL -->
+<section id="enroll">
+  <h2>Enroll or Ask a Question</h2><div class="underline"></div>
+  <p style="text-align:center;color:#c9dfe1;font-size:14px;margin-bottom:24px">Fill in the form and we'll contact you with the next steps. You can also use the WhatsApp button to chat with us directly.</p>
+  <div class="form-wrap">
+    <form onsubmit="submitForm(event)">
+      <div class="form-grid">
+        <div><label>Full name</label><input id="name" required placeholder="Full name"></div>
+        <div><label>Email</label><input id="email" type="email" required placeholder="Email"></div>
+        <div><label>Phone / WhatsApp number</label><input id="phone" required placeholder="e.g. 0706 000 0000"></div>
+        <div><label>Course</label>
+          <select id="course">
+            <option>Choose a course...</option>
+            <option>Web Design and Construction</option>
+            <option>Robotics</option>
+            <option>Graphic Designing</option>
+            <option>Video Editing and AI Usage</option>
+          </select>
+        </div>
+        <div class="full"><label>Preferred session</label><input placeholder="Thursday classes"></div>
+        <div class="full"><label>Message or questions</label><textarea id="msg" placeholder="Tell us about your experience level or the times that suit you."></textarea></div>
+      </div>
+      <button class="send" type="submit">Send</button>
+      <p id="success" style="display:none;color:#00e676;margin-top:12px;font-size:14px">Thanks! We will contact you soon. You can also chat on WhatsApp.</p>
+    </form>
+  </div>
+</section>
+
+<a class="wa" href="https://wa.me/2347000000000?text=Hi%20AJs%20Computer%20Classes%2C%20I%20want%20to%20enroll" target="_blank">💬</a>
+<footer>© 2026 AJs Computer Classes & Courses</footer>
+
+<script>
+function filterCourses(){
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('#courseGrid .card').forEach(card=>{
+    card.style.display = card.dataset.name.includes(q) ? 'flex' : 'none';
+  });
+}
+function goEnroll(course){
+  document.getElementById('course').value = course;
+  document.getElementById('enroll').scrollIntoView({behavior:'smooth'});
+}
+function askWhatsApp(course){
+  window.open('https://wa.me/2347000000000?text=' + encodeURIComponent('Hi, I have a question about ' + course), '_blank');
+}
+function submitForm(e){
+  e.preventDefault();
+  document.getElementById('success').style.display='block';
+  const name=document.getElementById('name').value;
+  const course=document.getElementById('course').value;
+  const msg=document.getElementById('msg').value;
+  const text=`Hi AJs Computer Classes, my name is ${name}. I want to enroll for ${course}. ${msg}`;
+  window.open('https://wa.me/2347000000000?text='+encodeURIComponent(text),'_blank');
+}
+</script>
+</body>
+</html>
